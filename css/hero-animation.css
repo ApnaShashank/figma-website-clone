@@ -1,0 +1,81 @@
+/* ====================================
+   HERO TEXT ANIMATION - MORPHING
+   Cycle: Without -> NO -> Beyond
+   ==================================== */
+
+.hero-text-morph {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  min-width: 3ch; /* Prevent layout shift */
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+/* Character base style */
+.hero-text-morph .char {
+  display: inline-block;
+  transition:
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.3s ease,
+    color 0.3s ease;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+/* ============ STATE 0: "Without" Animation ============ */
+/* Explosion/Scatter effect on hover */
+.hero-text-morph[data-state="without"]:hover .char {
+  color: var(--color-4); /* Red tint for "Without" */
+}
+
+/* We will use Nth-child selectors dynamically via JS or assume max length 
+   But for a pure CSS chaos effect, we can use some formulas 
+   However, JS will assign random CSS vars. 
+   Here we define the usage of those vars. */
+
+.hero-text-morph[data-state="without"].expanding .char {
+  transform: translate(var(--tx), var(--ty)) rotate(var(--r));
+  opacity: 0.8;
+}
+
+/* "Without" text specific color/style */
+.hero-text-morph[data-state="without"] {
+  color: inherit;
+}
+
+/* ============ STATE 1: "NO" Animation ============ */
+/* Vertical Split effect on hover */
+.hero-text-morph[data-state="no"] {
+  color: var(--color-4); /* Main color for NO */
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+/* N goes up, O goes down */
+.hero-text-morph[data-state="no"].expanding-vertical .char:nth-child(1) {
+  transform: translateY(-20px);
+}
+
+.hero-text-morph[data-state="no"].expanding-vertical .char:nth-child(2) {
+  transform: translateY(20px);
+}
+
+/* ============ STATE 2: "Beyond" Animation ============ */
+/* Futuristic/Glitchy scatter */
+.hero-text-morph[data-state="beyond"] {
+  color: var(--color-10); /* Indigo/Purple for "Beyond" */
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+.hero-text-morph[data-state="beyond"].expanding .char {
+  transform: translate(var(--tx), var(--ty)) scale(1.2);
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* ============ TRANSITION HELPER ============ */
+.hero-text-morph.morphing .char {
+  opacity: 0;
+  transform: scale(0.5);
+}

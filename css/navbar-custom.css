@@ -1,0 +1,125 @@
+/* Custom Navbar Styles overriding sections.css */
+
+.nav {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 16px 0;
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  max-width: 1280px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* Logo "DesignMate" */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  transform: none !important;
+}
+
+.nav-logo i {
+  color: #2563eb; /* Blue primary color */
+  font-size: 24px;
+}
+
+.nav-logo span {
+  font-family: "Inter", sans-serif;
+  color: #111;
+}
+
+/* Center Navigation Pill */
+.nav-center-pill {
+  position: relative;
+  background: #f1f1f1;
+  padding: 5px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-pill-backdrop {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  opacity: 0;
+  height: calc(100% - 10px);
+  width: 0;
+}
+
+.nav-link-item {
+  position: relative;
+  z-index: 2;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color 0.2s;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
+.nav-link-item:hover {
+  color: #000;
+}
+
+.nav-link-item.active {
+  color: #000;
+  font-weight: 600;
+}
+
+.nav-separator {
+  width: 1px;
+  height: 14px;
+  background: #ddd;
+  display: block;
+}
+
+/* CTA "Get Started" */
+.nav-btn-started {
+  background: #000;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-btn-started:hover {
+  transform: translateY(-2px);
+  background-color: #222;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .nav-center-pill {
+    display: none;
+  }
+}

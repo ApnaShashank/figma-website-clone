@@ -1,0 +1,128 @@
+/* ====================================
+   FIGMA CLONE - CSS VARIABLES
+   Dark Theme - Figma Style
+   ==================================== */
+
+:root {
+  /* Primary Colors - Dark Theme */
+  --color-primary: #0d99ff;
+  --color-primary-hover: #0080e6;
+  --color-primary-light: rgba(13, 153, 255, 0.15);
+
+  /* Secondary Colors */
+  --color-secondary: #14ae5c;
+  --color-secondary-hover: #0fa34f;
+  --color-secondary-light: rgba(20, 174, 92, 0.15);
+
+  /* Accent Colors */
+  --color-accent: #f24822;
+  --color-accent-hover: #d93d1a;
+  --color-accent-light: rgba(242, 72, 34, 0.15);
+
+  /* Danger Colors */
+  --color-danger: #f24822;
+  --color-danger-hover: #d93d1a;
+  --color-danger-light: rgba(242, 72, 34, 0.15);
+
+  /* Success Colors */
+  --color-success: #14ae5c;
+
+  /* Purple */
+  --color-purple: #a259ff;
+  --color-purple-light: rgba(162, 89, 255, 0.15);
+
+  /* Pink */
+  --color-pink: #ff7262;
+  --color-pink-light: rgba(255, 114, 98, 0.15);
+
+  /* Neutral Colors - Dark Theme Palette */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-50: #1e1e1e;
+  --color-gray-100: #2c2c2c;
+  --color-gray-200: #3c3c3c;
+  --color-gray-300: #4a4a4a;
+  --color-gray-400: #6b6b6b;
+  --color-gray-500: #8b8b8b;
+  --color-gray-600: #a5a5a5;
+  --color-gray-700: #c0c0c0;
+  --color-gray-800: #e0e0e0;
+  --color-gray-900: #f0f0f0;
+
+  /* Background Colors - Dark */
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #2c2c2c;
+  --bg-tertiary: #3c3c3c;
+  --bg-canvas: #2c2c2c;
+
+  /* Border Colors - Dark */
+  --border-light: #3c3c3c;
+  --border-medium: #4a4a4a;
+  --border-dark: #6b6b6b;
+
+  /* Text Colors - Dark Theme */
+  --text-primary: #f0f0f0;
+  --text-secondary: #a5a5a5;
+  --text-muted: #6b6b6b;
+  --text-inverse: #1e1e1e;
+
+  /* Selection Colors */
+  --selection-color: #0d99ff;
+  --selection-bg: rgba(13, 153, 255, 0.15);
+
+  /* Shadows - Dark Theme */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.5);
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Panel Sizes */
+  --toolbar-height: 56px;
+  --left-panel-width: 260px;
+  --right-panel-width: 280px;
+  --status-bar-height: 32px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Z-index Layers */
+  --z-canvas: 1;
+  --z-elements: 10;
+  --z-selection: 100;
+  --z-handles: 200;
+  --z-panels: 500;
+  --z-toolbar: 600;
+  --z-modal: 1000;
+  --z-context-menu: 1100;
+
+  /* Font Family */
+  --font-primary:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+
+  /* Font Sizes */
+  --font-xs: 11px;
+  --font-sm: 12px;
+  --font-md: 14px;
+  --font-lg: 16px;
+  --font-xl: 18px;
+  --font-2xl: 24px;
+  --font-3xl: 32px;
+}

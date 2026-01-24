@@ -1,0 +1,200 @@
+/* ====================================
+   FIGMA CLONE - CANVAS STYLES
+   ==================================== */
+
+/* Canvas Area */
+.canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-gray-100);
+}
+
+/* Canvas Toolbar */
+.canvas-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.canvas-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+}
+
+.canvas-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.canvas-btn.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.canvas-info {
+  margin-left: auto;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Canvas Container */
+.canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  background-color: var(--color-gray-200);
+}
+
+/* Grid Background */
+.canvas-container.show-grid {
+  background-image:
+    linear-gradient(var(--color-gray-300) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-gray-300) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Main Canvas */
+.canvas {
+  position: absolute;
+  background-color: var(--bg-canvas);
+  box-shadow: var(--shadow-lg);
+  transform-origin: center center;
+  /* Default canvas size */
+  width: 1200px;
+  height: 800px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Canvas with custom transform */
+.canvas.transformed {
+  transform: none;
+}
+
+/* Rulers */
+.ruler {
+  position: absolute;
+  background-color: var(--bg-secondary);
+  z-index: var(--z-selection);
+}
+
+.ruler-horizontal {
+  top: 0;
+  left: 30px;
+  right: 0;
+  height: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ruler-vertical {
+  top: 20px;
+  left: 0;
+  bottom: 0;
+  width: 30px;
+  border-right: 1px solid var(--border-light);
+}
+
+.ruler-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 20px;
+  background-color: var(--bg-tertiary);
+  z-index: calc(var(--z-selection) + 1);
+}
+
+/* Selection Box (Marquee) */
+.selection-box {
+  position: absolute;
+  border: 1px dashed var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.1);
+  pointer-events: none;
+  z-index: var(--z-selection);
+  display: none;
+}
+
+.selection-box.active {
+  display: block;
+}
+
+/* Smart Guides */
+.smart-guide {
+  position: absolute;
+  background-color: var(--color-danger);
+  z-index: var(--z-handles);
+  pointer-events: none;
+}
+
+.smart-guide.horizontal {
+  height: 1px;
+  left: 0;
+  right: 0;
+}
+
+.smart-guide.vertical {
+  width: 1px;
+  top: 0;
+  bottom: 0;
+}
+
+/* Distance Labels */
+.distance-label {
+  position: absolute;
+  background-color: var(--color-danger);
+  color: var(--text-inverse);
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 2px;
+  z-index: var(--z-handles);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--status-bar-height);
+  padding: 0 var(--spacing-md);
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.status-left,
+.status-center,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Canvas Crosshair Cursor */
+.canvas-container.crosshair {
+  cursor: crosshair;
+}
+
+/* Canvas Grabbing Cursor */
+.canvas-container.grabbing {
+  cursor: grabbing;
+}
+
+.canvas-container.grab {
+  cursor: grab;
+}

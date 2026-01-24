@@ -1,0 +1,655 @@
+/* ====================================
+   FEATURES SECTION - SCROLL ANIMATIONS
+   Premium scroll-based reveal effects
+   ==================================== */
+
+/* Import Premium Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap");
+
+/* ============ SECTION HEADER ANIMATIONS ============ */
+
+.features-animated .section-header {
+  position: relative;
+}
+
+/* Section Number - Scale animation */
+.features-animated .section-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #b87333;
+  transform: scale(0.7);
+  opacity: 0;
+  transition:
+    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.6s ease;
+}
+
+.features-animated .section-number.animate-scale {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Section Title - Blur to clear animation */
+.features-animated .section-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  filter: blur(15px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    filter 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.features-animated .section-title.animate-blur-clear {
+  filter: blur(0px);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section Subtitle - Typewriter container */
+.features-animated .section-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.features-animated .section-subtitle .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  margin-right: 0.25em;
+}
+
+.features-animated .section-subtitle .word.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ FEATURE ITEMS - BAR ANIMATIONS ============ */
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 60px;
+}
+
+.feature-item {
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* Vertical Bar - Right to Left animation */
+.feature-vertical-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #b87333 0%, #cd7f32 50%, #8b4513 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 2px;
+  box-shadow: 0 0 15px rgba(184, 115, 51, 0.4);
+}
+
+.feature-item.animate-vertical .feature-vertical-bar {
+  transform: scaleY(1);
+}
+
+/* Animated vertical bar moving left */
+.feature-vertical-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #cd7f32 0%, #b87333 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Horizontal Bar - Expands from left */
+.feature-horizontal-bar {
+  position: relative;
+  width: 100%;
+  padding: 30px 0;
+  padding-left: 0;
+  border-bottom: 1px solid rgba(184, 115, 51, 0.2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-item.animate-horizontal .feature-horizontal-bar {
+  transform: scaleX(1);
+}
+
+/* Horizontal line indicator */
+.feature-horizontal-bar::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #b87333 0%, #cd7f32 50%, #d4a574 100%);
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+  border-radius: 2px;
+}
+
+.feature-item.animate-horizontal .feature-horizontal-bar::before {
+  width: 100%;
+}
+
+/* Feature Content */
+.feature-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition:
+    opacity 0.6s ease 0.3s,
+    transform 0.6s ease 0.3s;
+  padding-left: 20px;
+}
+
+.feature-item.animate-content .feature-content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Feature Icon */
+.feature-content .feature-icon {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(184, 115, 51, 0.15) 0%,
+    rgba(205, 127, 50, 0.1) 100%
+  );
+  border: 1px solid rgba(184, 115, 51, 0.3);
+  color: #b87333;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.feature-content .feature-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(184, 115, 51, 0.25);
+}
+
+/* Feature Text */
+.feature-content .feature-text {
+  flex: 1;
+}
+
+.feature-content .feature-title {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.feature-content .feature-description {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+/* Feature Number */
+.feature-number {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(184, 115, 51, 0.15);
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: -0.02em;
+}
+
+/* ============ SCROLL PROGRESS INDICATOR ============ */
+
+.features-progress {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 200px;
+  background: rgba(184, 115, 51, 0.1);
+  border-radius: 2px;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.features-progress.visible {
+  opacity: 1;
+}
+
+.features-progress-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #b87333 0%, #cd7f32 100%);
+  border-radius: 2px;
+  transition: height 0.1s ease;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+  .features-animated .section-title {
+    font-size: clamp(28px, 6vw, 40px);
+  }
+
+  .features-animated .section-subtitle {
+    font-size: 18px;
+  }
+
+  .feature-item {
+    min-height: 120px;
+  }
+
+  .feature-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .feature-content .feature-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    font-size: 20px;
+  }
+
+  .feature-content .feature-title {
+    font-size: 20px;
+  }
+
+  .feature-content .feature-description {
+    font-size: 15px;
+  }
+
+  .feature-number {
+    display: none;
+  }
+
+  .features-progress {
+    right: 15px;
+    height: 150px;
+  }
+}
+
+/* ============================================
+   TECHNOLOGY SECTION - SCROLL ANIMATIONS
+   Right to Left direction, Teal/Cyan colors
+   ============================================ */
+
+/* Section Header Animations */
+.technology-animated .section-header {
+  position: relative;
+}
+
+.technology-animated .section-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #0ea5e9;
+  transform: scale(0.7);
+  opacity: 0;
+  transition:
+    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.6s ease;
+}
+
+.technology-animated .section-number.animate-scale {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.technology-animated .section-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  filter: blur(15px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    filter 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.technology-animated .section-title.animate-blur-clear {
+  filter: blur(0px);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.technology-animated .section-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.technology-animated .section-subtitle .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  margin-right: 0.25em;
+}
+
+.technology-animated .section-subtitle .word.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Technology Items List */
+.technology-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 60px;
+}
+
+.tech-item {
+  position: relative;
+  min-height: 140px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* Vertical Bar - LEFT side, animates from top (Right to Left layout) */
+.tech-vertical-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 2px;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+}
+
+.tech-item.animate-vertical .tech-vertical-bar {
+  transform: scaleY(1);
+}
+
+/* Shimmer effect on bar */
+.tech-vertical-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #06b6d4 0%, #0ea5e9 100%);
+  animation: shimmerTech 2s infinite;
+}
+
+@keyframes shimmerTech {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Horizontal Bar - Expands from RIGHT to LEFT */
+.tech-horizontal-bar {
+  position: relative;
+  width: 100%;
+  padding: 30px 0;
+  padding-right: 0;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tech-item.animate-horizontal .tech-horizontal-bar {
+  transform: scaleX(1);
+}
+
+/* Horizontal line indicator - from RIGHT */
+.tech-horizontal-bar::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(270deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+  border-radius: 2px;
+}
+
+.tech-item.animate-horizontal .tech-horizontal-bar::before {
+  width: 100%;
+}
+
+/* Tech Content - Slides from RIGHT */
+.tech-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  opacity: 0;
+  transform: translateX(30px);
+  transition:
+    opacity 0.6s ease 0.3s,
+    transform 0.6s ease 0.3s;
+  padding-right: 20px;
+  width: 100%;
+  text-align: right;
+}
+
+.tech-item.animate-content .tech-content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Tech Icon */
+.tech-content .tech-icon {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 32px;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.15) 0%,
+    rgba(6, 182, 212, 0.1) 100%
+  );
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  order: 2;
+}
+
+/* Individual icon colors */
+.tech-item[data-index="0"] .tech-icon {
+  color: #e34f26;
+}
+.tech-item[data-index="1"] .tech-icon {
+  color: #1572b6;
+}
+.tech-item[data-index="2"] .tech-icon {
+  color: #f7df1e;
+}
+.tech-item[data-index="3"] .tech-icon {
+  color: #0ea5e9;
+}
+
+.tech-content .tech-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.25);
+}
+
+/* Tech Text */
+.tech-content .tech-text {
+  flex: 1;
+  order: 1;
+}
+
+.tech-content .tech-name {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.tech-content .tech-desc {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Tech Number - LEFT side */
+.tech-number {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(14, 165, 233, 0.15);
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: -0.02em;
+}
+
+/* Progress Bar for Technology */
+.technology-progress {
+  position: fixed;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 200px;
+  background: rgba(14, 165, 233, 0.1);
+  border-radius: 2px;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.technology-progress.visible {
+  opacity: 1;
+}
+
+.technology-progress-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #0ea5e9 0%, #06b6d4 100%);
+  border-radius: 2px;
+  transition: height 0.1s ease;
+}
+
+/* Technology Responsive */
+@media (max-width: 768px) {
+  .technology-animated .section-title {
+    font-size: clamp(28px, 6vw, 40px);
+  }
+
+  .technology-animated .section-subtitle {
+    font-size: 18px;
+  }
+
+  .tech-item {
+    min-height: 110px;
+  }
+
+  .tech-content {
+    flex-direction: column-reverse;
+    gap: 16px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .tech-content .tech-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    font-size: 28px;
+    order: 1;
+  }
+
+  .tech-content .tech-text {
+    order: 2;
+  }
+
+  .tech-content .tech-name {
+    font-size: 22px;
+  }
+
+  .tech-content .tech-desc {
+    font-size: 15px;
+  }
+
+  .tech-number {
+    display: none;
+  }
+
+  .technology-progress {
+    left: 15px;
+    height: 150px;
+  }
+}

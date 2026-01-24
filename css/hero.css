@@ -1,0 +1,269 @@
+/* ====================================
+   LANDING PAGE - HERO SECTION
+   50 Colorful Rectangles, No Gradients
+   ==================================== */
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-hero);
+  overflow: hidden;
+  padding-top: 80px; /* Space for fixed navbar */
+}
+
+/* Rectangles Container */
+.rectangles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Individual Rectangle */
+.rect {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+  pointer-events: none;
+}
+
+/* Rectangle Variations - Solid Colors Only */
+.rect-1 {
+  background-color: var(--color-1);
+}
+.rect-2 {
+  background-color: var(--color-2);
+}
+.rect-3 {
+  background-color: var(--color-3);
+}
+.rect-4 {
+  background-color: var(--color-4);
+}
+.rect-5 {
+  background-color: var(--color-5);
+}
+.rect-6 {
+  background-color: var(--color-6);
+}
+.rect-7 {
+  background-color: var(--color-7);
+}
+.rect-8 {
+  background-color: var(--color-8);
+}
+.rect-9 {
+  background-color: var(--color-9);
+}
+.rect-10 {
+  background-color: var(--color-10);
+}
+.rect-11 {
+  background-color: var(--color-11);
+}
+.rect-12 {
+  background-color: var(--color-12);
+}
+.rect-13 {
+  background-color: var(--color-13);
+}
+.rect-14 {
+  background-color: var(--color-14);
+}
+.rect-15 {
+  background-color: var(--color-15);
+}
+.rect-16 {
+  background-color: var(--color-16);
+}
+.rect-17 {
+  background-color: var(--color-17);
+}
+.rect-18 {
+  background-color: var(--color-18);
+}
+.rect-19 {
+  background-color: var(--color-19);
+}
+.rect-20 {
+  background-color: var(--color-20);
+}
+
+/* Different rectangle shapes */
+.rect-small {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+}
+
+.rect-medium {
+  width: 60px;
+  height: 60px;
+}
+
+.rect-large {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+}
+
+.rect-wide {
+  width: 100px;
+  height: 40px;
+}
+
+.rect-tall {
+  width: 40px;
+  height: 100px;
+}
+
+/* Hero Content */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: var(--spacing-md);
+  max-width: 900px;
+}
+
+.hero-title {
+  font-size: clamp(50px, 10vw, 140px);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  margin-bottom: var(--spacing-sm);
+  text-shadow: 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(120deg, #2563eb, #9333ea, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block; /* Required for transform animations if needed */
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: var(--text-secondary);
+  max-width: 550px;
+  margin: 0 auto var(--spacing-md);
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--spacing-md);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--text-muted);
+  font-size: 14px;
+  animation: bounce 2s infinite;
+  z-index: 5;
+}
+
+.scroll-indicator .mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid var(--border-medium);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.scroll-indicator .wheel {
+  width: 4px;
+  height: 8px;
+  background-color: var(--text-muted);
+  border-radius: 2px;
+  animation: scroll-wheel 2s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Center Logo/Text for Figma-like */
+.center-anchor {
+  position: absolute;
+  top: calc(50% + 40px); /* Account for navbar */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.center-text {
+  font-size: clamp(80px, 15vw, 200px);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.05em;
+  opacity: 0.03;
+  user-select: none;
+}
+
+/* Breathing Animation for Idle State */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1);
+  }
+  50% {
+    transform: translate(var(--tx), var(--ty)) scale(1.05);
+  }
+}
+
+.rect.breathing {
+  animation: breathe 4s ease-in-out infinite;
+}

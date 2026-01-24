@@ -1,0 +1,266 @@
+/* ====================================
+   FIGMA CLONE - ELEMENT STYLES
+   ==================================== */
+
+/* Base Element */
+.element {
+  position: absolute;
+  cursor: move;
+  user-select: none;
+  box-sizing: border-box;
+  transform-origin: center center;
+}
+
+/* Element Selected State */
+.element.selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+/* Element Locked State */
+.element.locked {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Element Hidden State */
+.element.hidden-element {
+  display: none;
+}
+
+/* Element Hover State */
+.element:not(.selected):hover {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+/* Rectangle Element */
+.element.rectangle {
+  background-color: var(--fill-color, #3b82f6);
+  border: var(--stroke-width, 0) solid var(--stroke-color, #1e40af);
+  border-radius: var(--corner-radius, 0);
+}
+
+/* Circle Element */
+.element.circle {
+  background-color: var(--fill-color, #10b981);
+  border: var(--stroke-width, 0) solid var(--stroke-color, #047857);
+  border-radius: 50%;
+}
+
+/* Line Element */
+.element.line {
+  background-color: transparent;
+  height: var(--stroke-width, 2px) !important;
+  background-color: var(--stroke-color, #374151);
+  transform-origin: left center;
+}
+
+/* Triangle Element */
+.element.triangle {
+  background-color: var(--fill-color, #f59e0b);
+  border: var(--stroke-width, 0) solid var(--stroke-color, #d97706);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Star Element */
+.element.star {
+  background-color: var(--fill-color, #eab308);
+  border: none;
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+
+/* Text Element */
+.element.text {
+  background-color: transparent;
+  border: none;
+  font-family: var(--font-family, Arial);
+  font-size: var(--font-size, 16px);
+  color: var(--fill-color, #111827);
+  text-align: var(--text-align, left);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: hidden;
+  padding: 4px;
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.element.text.editing {
+  cursor: text;
+  outline: 2px solid var(--color-primary);
+}
+
+.text-content {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  resize: none;
+  overflow: hidden;
+}
+
+/* Selection Handles Container */
+.handles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-handles);
+}
+
+/* Resize Handles */
+.resize-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 2px;
+  pointer-events: all;
+  z-index: var(--z-handles);
+}
+
+/* Handle Positions */
+.resize-handle.nw {
+  top: -5px;
+  left: -5px;
+  cursor: nw-resize;
+}
+.resize-handle.n {
+  top: -5px;
+  left: 50%;
+  margin-left: -5px;
+  cursor: n-resize;
+}
+.resize-handle.ne {
+  top: -5px;
+  right: -5px;
+  cursor: ne-resize;
+}
+.resize-handle.e {
+  top: 50%;
+  right: -5px;
+  margin-top: -5px;
+  cursor: e-resize;
+}
+.resize-handle.se {
+  bottom: -5px;
+  right: -5px;
+  cursor: se-resize;
+}
+.resize-handle.s {
+  bottom: -5px;
+  left: 50%;
+  margin-left: -5px;
+  cursor: s-resize;
+}
+.resize-handle.sw {
+  bottom: -5px;
+  left: -5px;
+  cursor: sw-resize;
+}
+.resize-handle.w {
+  top: 50%;
+  left: -5px;
+  margin-top: -5px;
+  cursor: w-resize;
+}
+
+/* Rotation Handle */
+.rotation-handle {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background-color: var(--color-primary);
+  border: 2px solid var(--bg-primary);
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: all;
+  z-index: var(--z-handles);
+}
+
+.rotation-handle:active {
+  cursor: grabbing;
+}
+
+/* Rotation Line */
+.rotation-line {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 1px;
+  height: 20px;
+  background-color: var(--color-primary);
+  pointer-events: none;
+}
+
+/* Group Element */
+.element.group {
+  background-color: transparent;
+  border: 1px dashed var(--color-gray-400);
+}
+
+.element.group.selected {
+  border-style: solid;
+  border-color: var(--color-primary);
+}
+
+/* Element Overlay for Creating */
+.element-preview {
+  position: absolute;
+  background-color: rgba(37, 99, 235, 0.2);
+  border: 2px dashed var(--color-primary);
+  pointer-events: none;
+  z-index: var(--z-selection);
+}
+
+/* Multi-Selection Bounding Box */
+.multi-selection-box {
+  position: absolute;
+  border: 1px dashed var(--color-primary);
+  background-color: transparent;
+  pointer-events: none;
+  z-index: var(--z-selection);
+}
+
+/* Transform Origin Indicator */
+.transform-origin {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border: 1px solid var(--bg-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-handles);
+  transform: translate(-50%, -50%);
+}
+
+/* Bounding Box */
+.bounding-box {
+  position: absolute;
+  border: 1px solid var(--color-primary);
+  background-color: transparent;
+  pointer-events: none;
+}

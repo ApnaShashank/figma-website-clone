@@ -1,0 +1,75 @@
+/* ====================================
+   LANDING PAGE - CSS VARIABLES
+   White background, colorful, no gradients
+   ==================================== */
+
+:root {
+  /* Background - White */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-hero: #ffffff;
+
+  /* Text Colors */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+
+  /* Colorful Palette - Solid Colors Only */
+  --color-1: #3b82f6; /* Blue */
+  --color-2: #10b981; /* Emerald */
+  --color-3: #f59e0b; /* Amber */
+  --color-4: #ef4444; /* Red */
+  --color-5: #8b5cf6; /* Violet */
+  --color-6: #ec4899; /* Pink */
+  --color-7: #06b6d4; /* Cyan */
+  --color-8: #f97316; /* Orange */
+  --color-9: #14b8a6; /* Teal */
+  --color-10: #6366f1; /* Indigo */
+  --color-11: #84cc16; /* Lime */
+  --color-12: #0ea5e9; /* Sky */
+  --color-13: #d946ef; /* Fuchsia */
+  --color-14: #f43f5e; /* Rose */
+  --color-15: #22c55e; /* Green */
+  --color-16: #a855f7; /* Purple */
+  --color-17: #facc15; /* Yellow */
+  --color-18: #2dd4bf; /* Aqua */
+  --color-19: #fb7185; /* Light Rose */
+  --color-20: #38bdf8; /* Light Blue */
+
+  /* Border Colors */
+  --border-light: #e5e7eb;
+  --border-medium: #d1d5db;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+  --spacing-2xl: 120px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Font */
+  --font-primary:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* Google Font Import */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");

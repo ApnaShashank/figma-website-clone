@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma Clone | Design Editor</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables-editor.css" />
+    <link rel="stylesheet" href="css/main-editor.css" />
+    <link rel="stylesheet" href="css/toolbar.css" />
+    <link rel="stylesheet" href="css/panels.css" />
+    <link rel="stylesheet" href="css/canvas.css" />
+    <link rel="stylesheet" href="css/elements.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/rulers.css" />
+
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* Additional inline styles for initial load */
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== TOP TOOLBAR ========== -->
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button
+          class="toggle-sidebar-btn"
+          id="toggle-sidebar"
+          title="Toggle Sidebar"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="logo">
+          <i class="fas fa-pen-ruler"></i>
+          <a style="color: #0d99ff; text-decoration: none" href="index.html"
+            ><span>DesignMate</span></a
+          >
+        </div>
+        <div class="menu">
+          <!-- File Menu -->
+          <div class="menu-item">
+            <button class="menu-btn" id="file-menu">File</button>
+            <div class="menu-dropdown" id="file-dropdown">
+              <div class="dropdown-item" data-action="new-file">
+                <i class="fas fa-file"></i>New File<span class="shortcut"
+                  >Ctrl+N</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="open-file">
+                <i class="fas fa-folder-open"></i>Open...<span class="shortcut"
+                  >Ctrl+O</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="save">
+                <i class="fas fa-save"></i>Save<span class="shortcut"
+                  >Ctrl+S</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="save-as">
+                <i class="fas fa-file-export"></i>Save As...
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item dropdown-submenu" data-action="export">
+                <i class="fas fa-download"></i>Export
+                <div class="submenu">
+                  <div class="dropdown-item" data-action="export-png">
+                    <i class="fas fa-image"></i>Export as PNG
+                  </div>
+                  <div class="dropdown-item" data-action="export-jpg">
+                    <i class="fas fa-image"></i>Export as JPG
+                  </div>
+                  <div class="dropdown-item" data-action="export-svg">
+                    <i class="fas fa-vector-square"></i>Export as SVG
+                  </div>
+                  <div class="dropdown-item" data-action="export-json">
+                    <i class="fas fa-file-code"></i>Export as JSON
+                  </div>
+                  <div class="dropdown-item" data-action="export-html">
+                    <i class="fas fa-code"></i>Export as HTML
+                  </div>
+                </div>
+              </div>
+              <div class="dropdown-item" data-action="import">
+                <i class="fas fa-upload"></i>Import...
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="settings">
+                <i class="fas fa-cog"></i>Settings
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Menu -->
+          <div class="menu-item">
+            <button class="menu-btn" id="edit-menu">Edit</button>
+            <div class="menu-dropdown" id="edit-dropdown">
+              <div class="dropdown-item" data-action="undo">
+                <i class="fas fa-undo"></i>Undo<span class="shortcut"
+                  >Ctrl+Z</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="redo">
+                <i class="fas fa-redo"></i>Redo<span class="shortcut"
+                  >Ctrl+Y</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="cut">
+                <i class="fas fa-cut"></i>Cut<span class="shortcut"
+                  >Ctrl+X</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="copy">
+                <i class="fas fa-copy"></i>Copy<span class="shortcut"
+                  >Ctrl+C</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="paste">
+                <i class="fas fa-paste"></i>Paste<span class="shortcut"
+                  >Ctrl+V</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="duplicate">
+                <i class="fas fa-clone"></i>Duplicate<span class="shortcut"
+                  >Ctrl+D</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="select-all">
+                <i class="fas fa-object-group"></i>Select All<span
+                  class="shortcut"
+                  >Ctrl+A</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="deselect">
+                <i class="fas fa-times"></i>Deselect<span class="shortcut"
+                  >Esc</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="delete">
+                <i class="fas fa-trash"></i>Delete<span class="shortcut"
+                  >Del</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- View Menu -->
+          <div class="menu-item">
+            <button class="menu-btn" id="view-menu">View</button>
+            <div class="menu-dropdown" id="view-dropdown">
+              <div class="dropdown-item" data-action="zoom-in">
+                <i class="fas fa-search-plus"></i>Zoom In<span class="shortcut"
+                  >Ctrl++</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="zoom-out">
+                <i class="fas fa-search-minus"></i>Zoom Out<span
+                  class="shortcut"
+                  >Ctrl+-</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="zoom-fit">
+                <i class="fas fa-expand"></i>Zoom to Fit<span class="shortcut"
+                  >Ctrl+0</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="zoom-100">
+                <i class="fas fa-compress"></i>Zoom to 100%<span
+                  class="shortcut"
+                  >Ctrl+1</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="toggle-grid">
+                <i class="fas fa-th"></i>Toggle Grid<span class="shortcut"
+                  >Ctrl+'</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="toggle-rulers">
+                <i class="fas fa-ruler-combined"></i>Toggle Rulers<span
+                  class="shortcut"
+                  >Ctrl+R</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="toggle-snap">
+                <i class="fas fa-magnet"></i>Toggle Snap<span class="shortcut"
+                  >Ctrl+Shift+'</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="toggle-left-panel">
+                <i class="fas fa-columns"></i>Toggle Left Panel
+              </div>
+              <div class="dropdown-item" data-action="toggle-right-panel">
+                <i class="fas fa-columns"></i>Toggle Right Panel
+              </div>
+            </div>
+          </div>
+
+          <!-- Object Menu -->
+          <div class="menu-item">
+            <button class="menu-btn" id="object-menu">Object</button>
+            <div class="menu-dropdown" id="object-dropdown">
+              <div class="dropdown-item" data-action="group">
+                <i class="fas fa-object-group"></i>Group<span class="shortcut"
+                  >Ctrl+G</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="ungroup">
+                <i class="fas fa-object-ungroup"></i>Ungroup<span
+                  class="shortcut"
+                  >Ctrl+Shift+G</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="bring-front">
+                <i class="fas fa-arrow-to-top"></i>Bring to Front<span
+                  class="shortcut"
+                  >Ctrl+]</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="bring-forward">
+                <i class="fas fa-arrow-up"></i>Bring Forward<span
+                  class="shortcut"
+                  >Ctrl+Shift+]</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="send-backward">
+                <i class="fas fa-arrow-down"></i>Send Backward<span
+                  class="shortcut"
+                  >Ctrl+Shift+[</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="send-back">
+                <i class="fas fa-arrow-to-bottom"></i>Send to Back<span
+                  class="shortcut"
+                  >Ctrl+[</span
+                >
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="lock">
+                <i class="fas fa-lock"></i>Lock<span class="shortcut"
+                  >Ctrl+L</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="unlock">
+                <i class="fas fa-unlock"></i>Unlock All
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="flip-h">
+                <i class="fas fa-arrows-alt-h"></i>Flip Horizontal
+              </div>
+              <div class="dropdown-item" data-action="flip-v">
+                <i class="fas fa-arrows-alt-v"></i>Flip Vertical
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrange Menu -->
+          <div class="menu-item">
+            <button class="menu-btn" id="arrange-menu">Arrange</button>
+            <div class="menu-dropdown" id="arrange-dropdown">
+              <div class="dropdown-header">Align</div>
+              <div class="dropdown-item" data-action="align-left">
+                <i class="fas fa-align-left"></i>Align Left
+              </div>
+              <div class="dropdown-item" data-action="align-center-h">
+                <i class="fas fa-align-center"></i>Align Center
+              </div>
+              <div class="dropdown-item" data-action="align-right">
+                <i class="fas fa-align-right"></i>Align Right
+              </div>
+              <div class="dropdown-item" data-action="align-top">
+                <i class="fas fa-arrow-up"></i>Align Top
+              </div>
+              <div class="dropdown-item" data-action="align-center-v">
+                <i class="fas fa-arrows-alt-v"></i>Align Middle
+              </div>
+              <div class="dropdown-item" data-action="align-bottom">
+                <i class="fas fa-arrow-down"></i>Align Bottom
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-header">Distribute</div>
+              <div class="dropdown-item" data-action="distribute-h">
+                <i class="fas fa-grip-lines-vertical"></i>Distribute
+                Horizontally
+              </div>
+              <div class="dropdown-item" data-action="distribute-v">
+                <i class="fas fa-grip-lines"></i>Distribute Vertically
+              </div>
+            </div>
+          </div>
+
+          <!-- Help Menu -->
+          <div class="menu-item">
+            <button class="menu-btn" id="help-menu">Help</button>
+            <div class="menu-dropdown" id="help-dropdown">
+              <div class="dropdown-item" data-action="shortcuts">
+                <i class="fas fa-keyboard"></i>Keyboard Shortcuts<span
+                  class="shortcut"
+                  >?</span
+                >
+              </div>
+              <div class="dropdown-item" data-action="documentation">
+                <i class="fas fa-book"></i>Documentation
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="about">
+                <i class="fas fa-info-circle"></i>About DesignMate
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-center">
+        <!-- Tool Group -->
+        <div class="tool-group">
+          <button
+            class="tool-btn active"
+            data-tool="select"
+            title="Select Tool (V)"
+          >
+            <i class="fas fa-mouse-pointer"></i>
+          </button>
+          <button
+            class="tool-btn"
+            data-tool="rectangle"
+            title="Rectangle Tool (R)"
+          >
+            <i class="fas fa-square"></i>
+          </button>
+          <button class="tool-btn" data-tool="circle" title="Circle Tool (C)">
+            <i class="fas fa-circle"></i>
+          </button>
+          <button class="tool-btn" data-tool="line" title="Line Tool (L)">
+            <i class="fas fa-minus"></i>
+          </button>
+          <button class="tool-btn" data-tool="text" title="Text Tool (T)">
+            <i class="fas fa-font"></i>
+          </button>
+          <button class="tool-btn" data-tool="hand" title="Hand Tool (H)">
+            <i class="fas fa-hand-paper"></i>
+          </button>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- Action Group -->
+        <div class="action-group">
+          <button
+            class="action-btn"
+            id="undo-btn"
+            title="Undo (Ctrl+Z)"
+            disabled
+          >
+            <i class="fas fa-undo"></i>
+          </button>
+          <button
+            class="action-btn"
+            id="redo-btn"
+            title="Redo (Ctrl+Y)"
+            disabled
+          >
+            <i class="fas fa-redo"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="save-status" id="save-status">
+          <i class="fas fa-check-circle"></i>
+          <span>Saved</span>
+        </div>
+        <button class="profile-btn" id="profile-btn" title="Profile">
+          <i class="fas fa-user-circle"></i>
+        </button>
+        <button class="share-btn" id="share-btn">
+          <i class="fas fa-share"></i>
+          <span>Share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTAINER ========== -->
+    <main class="main-container">
+      <!-- ========== LEFT PANEL (Layers) ========== -->
+      <aside class="left-panel">
+        <!-- Document Title -->
+        <div class="document-title">
+          <span
+            id="doc-title"
+            contenteditable="true"
+            spellcheck="false"
+            style="outline: none; cursor: text"
+            >Untitled</span
+          >
+          <i
+            class="fas fa-pen"
+            style="font-size: 10px; opacity: 0.3; margin-left: 8px"
+          ></i>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="panel-tabs">
+          <button class="panel-tab" id="file-tab">
+            <i class="fas fa-file"></i>
+            <span>File</span>
+          </button>
+          <button class="panel-tab" id="assets-tab">
+            <i class="fas fa-layer-group"></i>
+            <span>Assets</span>
+          </button>
+          <button class="panel-tab active" id="canvas-tab">
+            <i class="fas fa-search"></i>
+            <span>Canvas</span>
+          </button>
+        </div>
+
+        <!-- Pages Section -->
+        <div class="pages-section">
+          <div class="section-header-simple">
+            <span>Pages</span>
+            <button class="add-btn" id="add-page-btn" title="Add Page">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Layers Section -->
+        <div class="layers-section">
+          <div class="panel-header">
+            <h3><i class="fas fa-layer-group"></i> Layers</h3>
+            <div class="panel-actions">
+              <button class="panel-btn" id="add-layer-btn" title="Add Layer">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="layers-list" id="layers-list">
+            <div class="empty-state">
+              <i class="fas fa-layer-group"></i>
+              <p>No layers yet</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assets Panel Section -->
+        <div class="assets-panel" id="assets-panel">
+          <!-- Shapes Section -->
+          <div class="panel-header">
+            <h3><i class="fas fa-shapes"></i> Shapes</h3>
+          </div>
+          <div class="assets-grid">
+            <div
+              class="asset-item"
+              data-shape="rectangle"
+              title="Rectangle"
+              draggable="true"
+            >
+              <i class="fas fa-square" style="color: #3b82f6"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-shape="circle"
+              title="Circle"
+              draggable="true"
+            >
+              <i class="fas fa-circle" style="color: #10b981"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-shape="rounded-rect"
+              title="Rounded Rectangle"
+              draggable="true"
+            >
+              <i
+                class="fas fa-square"
+                style="color: #8b5cf6; border-radius: 4px"
+              ></i>
+            </div>
+            <div
+              class="asset-item"
+              data-shape="triangle"
+              title="Triangle"
+              draggable="true"
+            >
+              <i
+                class="fas fa-play"
+                style="color: #f59e0b; transform: rotate(-90deg)"
+              ></i>
+            </div>
+            <div
+              class="asset-item"
+              data-shape="star"
+              title="Star"
+              draggable="true"
+            >
+              <i class="fas fa-star" style="color: #eab308"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-shape="text"
+              title="Text"
+              draggable="true"
+            >
+              <i class="fas fa-font" style="color: #ec4899"></i>
+            </div>
+          </div>
+
+          <!-- Icons Section -->
+          <div class="panel-header">
+            <h3><i class="fas fa-icons"></i> Icons</h3>
+          </div>
+          <div class="assets-grid icons-grid">
+            <div
+              class="asset-item"
+              data-icon="heart"
+              title="Heart"
+              draggable="true"
+            >
+              <i class="fas fa-heart" style="color: #ef4444"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="user"
+              title="User"
+              draggable="true"
+            >
+              <i class="fas fa-user" style="color: #6366f1"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="home"
+              title="Home"
+              draggable="true"
+            >
+              <i class="fas fa-home" style="color: #14b8a6"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="settings"
+              title="Settings"
+              draggable="true"
+            >
+              <i class="fas fa-cog" style="color: #64748b"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="mail"
+              title="Mail"
+              draggable="true"
+            >
+              <i class="fas fa-envelope" style="color: #f97316"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="search"
+              title="Search"
+              draggable="true"
+            >
+              <i class="fas fa-search" style="color: #0ea5e9"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="phone"
+              title="Phone"
+              draggable="true"
+            >
+              <i class="fas fa-phone" style="color: #22c55e"></i>
+            </div>
+            <div
+              class="asset-item"
+              data-icon="camera"
+              title="Camera"
+              draggable="true"
+            >
+              <i class="fas fa-camera" style="color: #a855f7"></i>
+            </div>
+          </div>
+
+          <!-- Color Palettes Section -->
+          <div class="panel-header">
+            <h3><i class="fas fa-palette"></i> Colors</h3>
+          </div>
+          <div class="color-palettes">
+            <div class="palette-row">
+              <div
+                class="color-swatch"
+                data-color="#ef4444"
+                title="Red"
+                style="background: #ef4444"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#f97316"
+                title="Orange"
+                style="background: #f97316"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#eab308"
+                title="Yellow"
+                style="background: #eab308"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#22c55e"
+                title="Green"
+                style="background: #22c55e"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#14b8a6"
+                title="Teal"
+                style="background: #14b8a6"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#0ea5e9"
+                title="Blue"
+                style="background: #0ea5e9"
+              ></div>
+            </div>
+            <div class="palette-row">
+              <div
+                class="color-swatch"
+                data-color="#6366f1"
+                title="Indigo"
+                style="background: #6366f1"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#a855f7"
+                title="Purple"
+                style="background: #a855f7"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#ec4899"
+                title="Pink"
+                style="background: #ec4899"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#1e293b"
+                title="Dark"
+                style="background: #1e293b"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#64748b"
+                title="Gray"
+                style="background: #64748b"
+              ></div>
+              <div
+                class="color-swatch"
+                data-color="#ffffff"
+                title="White"
+                style="background: #ffffff; border: 1px solid #e2e8f0"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Gradients Section -->
+          <div class="panel-header">
+            <h3><i class="fas fa-fill-drip"></i> Gradients</h3>
+          </div>
+          <div class="gradients-grid">
+            <div
+              class="gradient-swatch"
+              data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+              title="Purple Dream"
+              style="
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+              "
+            ></div>
+            <div
+              class="gradient-swatch"
+              data-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+              title="Pink Sunset"
+              style="
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+              "
+            ></div>
+            <div
+              class="gradient-swatch"
+              data-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+              title="Ocean Blue"
+              style="
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+              "
+            ></div>
+            <div
+              class="gradient-swatch"
+              data-gradient="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+              title="Fresh Mint"
+              style="
+                background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+              "
+            ></div>
+            <div
+              class="gradient-swatch"
+              data-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
+              title="Warm Flame"
+              style="
+                background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+              "
+            ></div>
+            <div
+              class="gradient-swatch"
+              data-gradient="linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%)"
+              title="Soft Purple"
+              style="
+                background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+              "
+            ></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Resize Handle Left -->
+      <div class="resize-handle" id="resize-left"></div>
+
+      <!-- ========== CANVAS AREA ========== -->
+      <section class="canvas-area">
+        <!-- Ruler Corner -->
+        <div class="ruler-corner" id="ruler-corner"></div>
+
+        <!-- Horizontal Ruler -->
+        <div class="ruler ruler-horizontal" id="ruler-horizontal"></div>
+
+        <!-- Vertical Ruler -->
+        <div class="ruler ruler-vertical" id="ruler-vertical"></div>
+
+        <!-- Canvas Toolbar -->
+        <div class="canvas-toolbar">
+          <button
+            class="canvas-btn active"
+            id="grid-toggle"
+            title="Toggle Grid (Ctrl+')"
+          >
+            <i class="fas fa-th"></i>
+          </button>
+          <button
+            class="canvas-btn"
+            id="snap-toggle"
+            title="Toggle Snap (Ctrl+Shift+')"
+          >
+            <i class="fas fa-magnet"></i>
+          </button>
+          <button
+            class="canvas-btn"
+            id="rulers-toggle"
+            title="Toggle Rulers (Ctrl+R)"
+          >
+            <i class="fas fa-ruler-combined"></i>
+          </button>
+        </div>
+
+        <!-- Main Canvas Container -->
+        <div class="canvas-container show-grid" id="canvas-container">
+          <!-- Guides Container -->
+          <div class="guides-container" id="guides-container"></div>
+
+          <div class="canvas" id="main-canvas">
+            <!-- Elements will be rendered here by JavaScript -->
+          </div>
+
+          <!-- Selection Box for Multi-Select -->
+          <div class="selection-box" id="selection-box"></div>
+        </div>
+      </section>
+
+      <!-- Resize Handle Right -->
+      <div class="resize-handle" id="resize-right"></div>
+
+      <!-- ========== RIGHT PANEL (Properties) ========== -->
+      <aside class="right-panel">
+        <!-- Right Panel Tabs -->
+        <div class="right-panel-tabs">
+          <button class="right-tab active" id="design-tab">
+            <span>Design</span>
+          </button>
+          <button class="right-tab" id="prototype-tab">
+            <span>Prototype</span>
+          </button>
+          <div class="zoom-display">
+            <span id="zoom-percentage">100%</span>
+          </div>
+        </div>
+
+        <!-- Properties Header -->
+        <div class="panel-header">
+          <h3><i class="fas fa-sliders-h"></i> Properties</h3>
+        </div>
+
+        <div class="properties-container" id="properties-container">
+          <div class="empty-state">
+            <i class="fas fa-hand-pointer"></i>
+            <p>Select an element to edit properties</p>
+          </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="panel-footer">
+          <button class="export-btn" id="export-json">
+            <i class="fas fa-file-code"></i> Export JSON
+          </button>
+          <button class="export-btn" id="export-html">
+            <i class="fas fa-code"></i> Export HTML
+          </button>
+          <button class="export-btn" id="export-png">
+            <i class="fas fa-image"></i> Export PNG
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ========== STATUS BAR ========== -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span id="selected-count">No selection</span>
+      </div>
+      <div class="status-center">
+        <span id="canvas-size">Canvas: 1200 × 800</span>
+      </div>
+      <div class="status-right">
+        <span
+          ><i class="fas fa-keyboard"></i> V: Select | R: Rectangle | C: Circle
+          | T: Text</span
+        >
+      </div>
+    </footer>
+
+    <!-- ========== CONTEXT MENU ========== -->
+    <div class="context-menu" id="element-context-menu">
+      <div class="context-item" data-action="copy">
+        <i class="fas fa-copy"></i> Copy
+        <span class="shortcut">Ctrl+C</span>
+      </div>
+      <div class="context-item" data-action="paste">
+        <i class="fas fa-paste"></i> Paste
+        <span class="shortcut">Ctrl+V</span>
+      </div>
+      <div class="context-item" data-action="duplicate">
+        <i class="fas fa-clone"></i> Duplicate
+        <span class="shortcut">Ctrl+D</span>
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="bring-front">
+        <i class="fas fa-arrow-up"></i> Bring to Front
+      </div>
+      <div class="context-item" data-action="send-back">
+        <i class="fas fa-arrow-down"></i> Send to Back
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item danger" data-action="delete">
+        <i class="fas fa-trash"></i> Delete
+        <span class="shortcut">Del</span>
+      </div>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script type="module" src="js/main-editor.js"></script>
+  </body>
+</html>

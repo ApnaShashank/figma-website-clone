@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DesignMate | Create Beautiful Designs</title>
+    <meta
+      name="description"
+      content="A powerful design tool for creating stunning visuals. Experience interactive design with our innovative interface."
+    />
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables-landing.css" />
+    <link rel="stylesheet" href="css/main-landing.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/features-scroll.css" />
+    <link rel="stylesheet" href="css/hero-animation.css" />
+    <link rel="stylesheet" href="css/navbar-custom.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav">
+      <div class="nav-container">
+        <!-- Logo -->
+        <a href="#" class="nav-logo">
+          <i class="fas fa-pen-ruler"></i>
+          <span>DesignMate</span>
+        </a>
+
+        <!-- Center Navigation -->
+        <div class="nav-center-pill">
+          <div class="nav-pill-backdrop"></div>
+
+          <a href="#features" class="nav-link-item">Features</a>
+          <span class="nav-separator"></span>
+
+          <a href="#" class="nav-link-item">Community</a>
+          <span class="nav-separator"></span>
+
+          <a href="#" class="nav-link-item">Resources</a>
+          <span class="nav-separator"></span>
+
+          <a href="#" class="nav-link-item">Pricing</a>
+        </div>
+
+        <!-- CTA -->
+        <a href="editor.html" class="nav-btn-started"> Get Started </a>
+      </div>
+    </nav>
+    <script src="js/navbar.js"></script>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="hero">
+      <!-- 50 Colorful Rectangles Container -->
+      <div class="rectangles-container" id="rectangles-container">
+        <!-- Rectangles will be added by JavaScript -->
+      </div>
+
+      <!-- Background Text -->
+      <div class="center-anchor">
+        <div class="center-text">DESIGN</div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span>Design</span>
+          <span class="highlight hero-text-morph" data-state="without"
+            >Without</span
+          >
+          <span>Limits</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Create stunning designs with our powerful, intuitive design tool.
+          Built with pure HTML, CSS, and JavaScript for maximum performance.
+        </p>
+
+        <div class="hero-actions">
+          <a href="editor.html" class="btn btn-primary">
+            <i class="fas fa-play"></i>
+            Start Designing
+          </a>
+          <a href="#features" class="btn btn-secondary">
+            <i class="fas fa-arrow-down"></i>
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ========== FEATURES SECTION ========== -->
+    <section class="section features features-animated" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">01 / FEATURES</span>
+          <h2 class="section-title">Everything You Need</h2>
+          <p class="section-subtitle">
+            <span class="word">Powerful</span>
+            <span class="word">features</span>
+            <span class="word">designed</span>
+            <span class="word">to</span>
+            <span class="word">make</span>
+            <span class="word">your</span>
+            <span class="word">creative</span>
+            <span class="word">process</span>
+            <span class="word">seamless</span>
+            <span class="word">and</span>
+            <span class="word">enjoyable.</span>
+          </p>
+        </div>
+
+        <div class="features-list">
+          <!-- Feature 1 -->
+          <div class="feature-item" data-index="0">
+            <div class="feature-vertical-bar"></div>
+            <div class="feature-horizontal-bar">
+              <div class="feature-content">
+                <div class="feature-icon">
+                  <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <div class="feature-text">
+                  <h3 class="feature-title">Intuitive Selection</h3>
+                  <p class="feature-description">
+                    Click to select, shift-click for multi-select. Resize with
+                    8-point handles, rotate with precision.
+                  </p>
+                </div>
+              </div>
+              <span class="feature-number">01</span>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-item" data-index="1">
+            <div class="feature-vertical-bar"></div>
+            <div class="feature-horizontal-bar">
+              <div class="feature-content">
+                <div class="feature-icon">
+                  <i class="fas fa-layer-group"></i>
+                </div>
+                <div class="feature-text">
+                  <h3 class="feature-title">Layer Management</h3>
+                  <p class="feature-description">
+                    Organize your design with a powerful layers panel. Reorder,
+                    hide, lock, and group elements easily.
+                  </p>
+                </div>
+              </div>
+              <span class="feature-number">02</span>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-item" data-index="2">
+            <div class="feature-vertical-bar"></div>
+            <div class="feature-horizontal-bar">
+              <div class="feature-content">
+                <div class="feature-icon">
+                  <i class="fas fa-palette"></i>
+                </div>
+                <div class="feature-text">
+                  <h3 class="feature-title">Rich Properties</h3>
+                  <p class="feature-description">
+                    Fine-tune every aspect of your design with comprehensive
+                    property controls for colors, sizes, and more.
+                  </p>
+                </div>
+              </div>
+              <span class="feature-number">03</span>
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="feature-item" data-index="3">
+            <div class="feature-vertical-bar"></div>
+            <div class="feature-horizontal-bar">
+              <div class="feature-content">
+                <div class="feature-icon">
+                  <i class="fas fa-undo"></i>
+                </div>
+                <div class="feature-text">
+                  <h3 class="feature-title">History & Undo</h3>
+                  <p class="feature-description">
+                    100-step undo/redo history. Never lose your work with
+                    automatic state management.
+                  </p>
+                </div>
+              </div>
+              <span class="feature-number">04</span>
+            </div>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="feature-item" data-index="4">
+            <div class="feature-vertical-bar"></div>
+            <div class="feature-horizontal-bar">
+              <div class="feature-content">
+                <div class="feature-icon">
+                  <i class="fas fa-file-export"></i>
+                </div>
+                <div class="feature-text">
+                  <h3 class="feature-title">Export Options</h3>
+                  <p class="feature-description">
+                    Export your designs as JSON, HTML, or PNG. Share your work
+                    in any format you need.
+                  </p>
+                </div>
+              </div>
+              <span class="feature-number">05</span>
+            </div>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="feature-item" data-index="5">
+            <div class="feature-vertical-bar"></div>
+            <div class="feature-horizontal-bar">
+              <div class="feature-content">
+                <div class="feature-icon">
+                  <i class="fas fa-keyboard"></i>
+                </div>
+                <div class="feature-text">
+                  <h3 class="feature-title">Keyboard Shortcuts</h3>
+                  <p class="feature-description">
+                    Speed up your workflow with comprehensive keyboard shortcuts
+                    for all common actions.
+                  </p>
+                </div>
+              </div>
+              <span class="feature-number">06</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Progress Indicator -->
+      <div class="features-progress">
+        <div class="features-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- ========== TECHNOLOGY SECTION ========== -->
+    <section class="section technology technology-animated" id="technology">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">02 / TECHNOLOGY</span>
+          <h2 class="section-title">Pure Web Technology</h2>
+          <p class="section-subtitle">
+            <span class="word">Built</span>
+            <span class="word">with</span>
+            <span class="word">vanilla</span>
+            <span class="word">web</span>
+            <span class="word">technologies</span>
+            <span class="word">for</span>
+            <span class="word">maximum</span>
+            <span class="word">performance</span>
+            <span class="word">and</span>
+            <span class="word">compatibility.</span>
+          </p>
+        </div>
+
+        <div class="technology-list">
+          <!-- Tech 1 - HTML5 -->
+          <div class="tech-item" data-index="0">
+            <div class="tech-vertical-bar"></div>
+            <div class="tech-horizontal-bar">
+              <div class="tech-content">
+                <div class="tech-text">
+                  <h4 class="tech-name">HTML5</h4>
+                  <p class="tech-desc">
+                    Semantic structure for accessibility and SEO optimization
+                  </p>
+                </div>
+                <div class="tech-icon">
+                  <i class="fab fa-html5"></i>
+                </div>
+              </div>
+              <span class="tech-number">01</span>
+            </div>
+          </div>
+
+          <!-- Tech 2 - CSS3 -->
+          <div class="tech-item" data-index="1">
+            <div class="tech-vertical-bar"></div>
+            <div class="tech-horizontal-bar">
+              <div class="tech-content">
+                <div class="tech-text">
+                  <h4 class="tech-name">CSS3</h4>
+                  <p class="tech-desc">
+                    Modern styling with animations, flexbox, and grid layouts
+                  </p>
+                </div>
+                <div class="tech-icon">
+                  <i class="fab fa-css3-alt"></i>
+                </div>
+              </div>
+              <span class="tech-number">02</span>
+            </div>
+          </div>
+
+          <!-- Tech 3 - JavaScript -->
+          <div class="tech-item" data-index="2">
+            <div class="tech-vertical-bar"></div>
+            <div class="tech-horizontal-bar">
+              <div class="tech-content">
+                <div class="tech-text">
+                  <h4 class="tech-name">JavaScript</h4>
+                  <p class="tech-desc">
+                    ES6+ features with zero frameworks or dependencies
+                  </p>
+                </div>
+                <div class="tech-icon">
+                  <i class="fab fa-js"></i>
+                </div>
+              </div>
+              <span class="tech-number">03</span>
+            </div>
+          </div>
+
+          <!-- Tech 4 - 60 FPS -->
+          <div class="tech-item" data-index="3">
+            <div class="tech-vertical-bar"></div>
+            <div class="tech-horizontal-bar">
+              <div class="tech-content">
+                <div class="tech-text">
+                  <h4 class="tech-name">60 FPS</h4>
+                  <p class="tech-desc">
+                    Buttery smooth performance with optimized rendering
+                  </p>
+                </div>
+                <div class="tech-icon">
+                  <i class="fas fa-bolt"></i>
+                </div>
+              </div>
+              <span class="tech-number">04</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Progress Indicator -->
+      <div class="technology-progress">
+        <div class="technology-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- ========== STATS SECTION ========== -->
+    <section class="stats" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number blue" data-value="50" data-suffix="+">
+              0+
+            </div>
+            <div class="stat-label">Rectangles Animated</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number green" data-value="60" data-suffix=" FPS">
+              0 FPS
+            </div>
+            <div class="stat-label">Performance Target</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number yellow" data-value="0" data-suffix="">
+              0
+            </div>
+            <div class="stat-label">Dependencies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number purple" data-value="100" data-suffix="%">
+              0%
+            </div>
+            <div class="stat-label">Vanilla JS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="section cta">
+      <div class="container">
+        <h2 class="cta-title">Ready to Create?</h2>
+        <p class="cta-subtitle">
+          Start designing with our powerful tool. No account required.
+        </p>
+        <a href="editor.html" class="btn btn-primary">
+          <i class="fas fa-rocket"></i>
+          Launch Editor
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <i class="fas fa-pen-ruler"></i>
+              <span>DesignMate</span>
+            </div>
+            <p class="footer-tagline">
+              A powerful design tool built with pure web technologies. Create
+              stunning visuals without any dependencies.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h4>Product</h4>
+            <div class="footer-links">
+              <a href="#features" class="footer-link">Features</a>
+              <a href="#technology" class="footer-link">Technology</a>
+              <a href="#" class="footer-link">Pricing</a>
+              <a href="#" class="footer-link">Roadmap</a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Documentation</a>
+              <a href="#" class="footer-link">Tutorials</a>
+              <a href="#" class="footer-link">Blog</a>
+              <a href="#" class="footer-link">Support</a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Company</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">About</a>
+              <a href="#" class="footer-link">Careers</a>
+              <a href="#" class="footer-link">Contact</a>
+              <a href="#" class="footer-link">Press</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 DesignMate. All rights reserved.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" title="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="social-link" title="Discord">
+              <i class="fab fa-discord"></i>
+            </a>
+            <a href="#" class="social-link" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main-landing.js"></script>
+
+    <!-- Animation Styles -->
+    <style>
+      /* Animate on scroll styles */
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .animate-on-scroll.animate-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Stagger animation for grid items */
+      .features-grid .animate-on-scroll:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      .features-grid .animate-on-scroll:nth-child(2) {
+        transition-delay: 0.2s;
+      }
+      .features-grid .animate-on-scroll:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      .features-grid .animate-on-scroll:nth-child(4) {
+        transition-delay: 0.4s;
+      }
+      .features-grid .animate-on-scroll:nth-child(5) {
+        transition-delay: 0.5s;
+      }
+      .features-grid .animate-on-scroll:nth-child(6) {
+        transition-delay: 0.6s;
+      }
+
+      .tech-grid .animate-on-scroll:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      .tech-grid .animate-on-scroll:nth-child(2) {
+        transition-delay: 0.2s;
+      }
+      .tech-grid .animate-on-scroll:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      .tech-grid .animate-on-scroll:nth-child(4) {
+        transition-delay: 0.4s;
+      }
+    </style>
+  </body>
+</html>
