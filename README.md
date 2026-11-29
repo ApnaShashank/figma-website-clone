@@ -28,6 +28,7 @@ npx serve .
 
 ## Project structure
 
+- `README.md`
 - `css/`
 - `editor.html`
 - `index.html`
